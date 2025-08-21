@@ -1,0 +1,84 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Build outputs
+dist/
+release/
+out/
+*.asar
+
+# Webpack generated files
+renderer/*.js
+renderer/*.map
+renderer/icon.*.app.js
+renderer/*.ttf
+renderer/*.woff
+renderer/*.woff2
+renderer/index.html
+
+# Console distribution folders (generated console code)
+one-console-dist/
+server-target/
+
+# Development
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.bak
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Electron
+electron-builder.yml
+electron-builder.json
+
+# User data (connection settings)
+elasticsearch-connection.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# npm/yarn
+.npm
+.yarn-integrity
+
+# TypeScript
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
