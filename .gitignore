@@ -21,7 +21,6 @@ renderer/*.woff2
 renderer/index.html
 
 # Console distribution folders (generated console code)
-one-console-dist/
 server-target/
 
 # Development
