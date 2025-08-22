@@ -2,6 +2,8 @@
 
 A desktop version of the Kibana Console that runs as a standalone Electron app. This provides a native desktop experience for interacting with Elasticsearch clusters without needing to run Kibana.
 
+<img width="1405" height="873" alt="Screenshot 2025-08-22 at 13 55 58" src="https://github.com/user-attachments/assets/86f67df4-e38b-4842-8098-533de503c6fc" />
+
 ## What it does
 
 The app wraps the Kibana Console (one-console variant) in an Electron shell, giving you:
