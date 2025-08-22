@@ -23,6 +23,7 @@ interface ConnectionScreenProps {
 }
 
 export interface ConnectionInfo {
+  name?: string;
   host: string;
   port: string;
   username?: string;
@@ -33,6 +34,7 @@ export interface ConnectionInfo {
 }
 
 export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, savedConnection }) => {
+  const [name, setName] = useState(savedConnection?.name || '');
   const [host, setHost] = useState(savedConnection?.host || 'localhost');
   const [port, setPort] = useState(savedConnection?.port || '9200');
   const [username, setUsername] = useState(savedConnection?.username || '');
@@ -49,6 +51,7 @@ export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, s
 
     try {
       const connectionInfo: ConnectionInfo = {
+        name: name || `${host}:${port}`,
         host,
         port,
         useSSL,
@@ -121,6 +124,17 @@ export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, s
           )}
 
           <EuiForm component="form">
+            <EuiFormRow label="Connection Name">
+              <EuiFieldText
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="My Cluster"
+                disabled={isConnecting}
+              />
+            </EuiFormRow>
+
+            <EuiSpacer size="s" />
+
             <EuiFlexGroup>
               <EuiFlexItem>
                 <EuiFormRow label="Host" helpText="Elasticsearch host address">

@@ -21,7 +21,8 @@ export function startServer() {
       'componentTemplates': {}
     };
 
-    let currentConnectionInfo: any = null;
+    // Store multiple connections indexed by connection ID
+    const connections: Map<string, any> = new Map();
 
     const loader = createSpecDefinitionsLoader('9.0', 'stack');
     const specs = loader.loadDefinitions();
@@ -33,9 +34,12 @@ export function startServer() {
 
     app.get('/api/console/es_config', (req: Request, res: Response) => {
       console.log('GET /api/console/es_config');
-      if (currentConnectionInfo) {
-        const protocol = currentConnectionInfo.useSSL ? 'https' : 'http';
-        const host = `${protocol}://${currentConnectionInfo.host}:${currentConnectionInfo.port}`;
+      const connectionId = req.headers['x-connection-id'] as string;
+      const connectionInfo = connectionId ? connections.get(connectionId) : null;
+      
+      if (connectionInfo) {
+        const protocol = connectionInfo.useSSL ? 'https' : 'http';
+        const host = `${protocol}://${connectionInfo.host}:${connectionInfo.port}`;
         res.json({ host });
       } else {
         res.json({ host: 'http://localhost:9200' });
@@ -44,7 +48,20 @@ export function startServer() {
     
     app.post('/api/console/update_connection', (req: Request, res: Response) => {
       console.log('POST /api/console/update_connection');
-      currentConnectionInfo = req.body;
+      const connectionId = req.headers['x-connection-id'] as string;
+      
+      if (connectionId) {
+        if (req.body === null) {
+          // Remove connection when null is sent
+          connections.delete(connectionId);
+          console.log(`Removed connection: ${connectionId}`);
+        } else {
+          // Store or update connection
+          connections.set(connectionId, req.body);
+          console.log(`Updated connection: ${connectionId}`, req.body);
+        }
+      }
+      
       res.json({ success: true });
     });
 
@@ -60,7 +77,9 @@ export function startServer() {
       console.log(`${req.method} /api/console/proxy`);
       console.log('Query params:', req.query);
       console.log('Body:', req.body);
-      console.log('Current connection info:', currentConnectionInfo);
+      
+      const connectionId = req.headers['x-connection-id'] as string;
+      console.log('Connection ID:', connectionId);
       
       try {
         // The Console sends the request details in the body.query object
@@ -80,8 +99,8 @@ export function startServer() {
           data = req.body;
         }
         
-        // Use the current connection info that was set when user connected
-        let connectionInfo = currentConnectionInfo;
+        // Get the connection info for this specific tab
+        let connectionInfo = connectionId ? connections.get(connectionId) : null;
         
         if (!connectionInfo) {
           // Use default connection if none is set
@@ -90,6 +109,9 @@ export function startServer() {
             port: '9200',
             useSSL: false
           };
+          console.log('Using default connection info');
+        } else {
+          console.log('Using connection info for ID:', connectionId, connectionInfo);
         }
         
         // Build the Elasticsearch URL
